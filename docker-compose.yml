@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trusthire-postgres
+    environment:
+      POSTGRES_DB: trusthire
+      POSTGRES_USER: trusthire
+      POSTGRES_PASSWORD: trusthire_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trusthire -d trusthire"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  nlp-worker:
+    build:
+      context: ./nlp-worker
+    container_name: trusthire-nlp-worker
+    environment:
+      NLP_HOST: 0.0.0.0
+      NLP_PORT: 8001
+      THREAT_INTEL_SYNC_ON_STARTUP: "true"
+      ENABLE_LIVE_DNS: "true"
+      ENABLE_LIVE_RDAP: "true"
+      PHISHTANK_API_KEY: ""
+      URLHAUS_FEED_URL: "https://urlhaus.abuse.ch/downloads/csv_recent/"
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: trusthire-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nlp-worker:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/trusthire
+      SPRING_DATASOURCE_USERNAME: trusthire
+      SPRING_DATASOURCE_PASSWORD: trusthire_dev_password
+      TRUSTHIRE_NLP_BASE_URL: http://nlp-worker:8001
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: trusthire-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:

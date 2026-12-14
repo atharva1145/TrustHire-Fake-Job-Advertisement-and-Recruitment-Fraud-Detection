@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/trusthire}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:trusthire}
+    password: ${SPRING_DATASOURCE_PASSWORD:trusthire_dev_password}
+  jpa:
+    hibernate:
+      ddl-auto: update

@@ -1,0 +1,28 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: trusthire-backend
+  datasource:
+    url: jdbc:h2:file:./data/trusthire;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+trusthire:
+  nlp:
+    base-url: ${TRUSTHIRE_NLP_BASE_URL:http://localhost:8001}
+    timeout-ms: 8000
+  cors:
+    allowed-origins: ${TRUSTHIRE_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  security:
+    jwt-secret: ${TRUSTHIRE_JWT_SECRET:TrustHire-2026-Dev-HMAC-SHA256-Secret-Key-Change-In-Prod!}
+    jwt-expiration-ms: 86400000

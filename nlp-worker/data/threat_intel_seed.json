@@ -1,0 +1,108 @@
+{
+  "urlhaus_controlled": [
+    {
+      "url": "http://urlhaus-test.trusthire.local/payload",
+      "host": "urlhaus-test.trusthire.local",
+      "threat": "malware_download",
+      "tags": ["stealer", "fake-offer-letter"],
+      "status": "online",
+      "source": "URLhaus (Controlled Test Feed)"
+    },
+    {
+      "url": "http://198.51.100.77/offer-letter.exe",
+      "host": "198.51.100.77",
+      "threat": "malware_download",
+      "tags": ["exe", "trojan"],
+      "status": "online",
+      "source": "URLhaus (Controlled Test Feed)"
+    },
+    {
+      "url": "http://pay-registration-fee.top/apply",
+      "host": "pay-registration-fee.top",
+      "threat": "recruitment_scam_dropper",
+      "tags": ["fee-scam", "fraud"],
+      "status": "online",
+      "source": "URLhaus (Controlled Test Feed)"
+    }
+  ],
+  "phishtank_controlled": [
+    {
+      "url": "https://phishtest.trusthire.local/claim",
+      "host": "phishtest.trusthire.local",
+      "target": "Student Job Seekers",
+      "verified": true,
+      "source": "PhishTank (Controlled Test Feed)"
+    },
+    {
+      "url": "http://careers-verify-bonus.xyz/login",
+      "host": "careers-verify-bonus.xyz",
+      "target": "Banking & Identity Credentials",
+      "verified": true,
+      "source": "PhishTank (Controlled Test Feed)"
+    },
+    {
+      "url": "https://google-hr-onboarding.click/verify",
+      "host": "google-hr-onboarding.click",
+      "target": "Google Brand Impersonation",
+      "verified": true,
+      "source": "PhishTank (Controlled Test Feed)"
+    }
+  ],
+  "disposable_email_domains": [
+    "mailinator.com",
+    "tempmail.com",
+    "guerrillamail.com",
+    "yopmail.com",
+    "10minutemail.com",
+    "throwawaymail.com",
+    "sharklasers.com",
+    "trashmail.com"
+  ],
+  "free_webmail_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "protonmail.com",
+    "proton.me",
+    "rediffmail.com",
+    "aol.com",
+    "icloud.com"
+  ],
+  "url_shorteners": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "cutt.ly",
+    "rb.gy"
+  ],
+  "suspicious_tlds": [
+    "xyz",
+    "top",
+    "tk",
+    "ml",
+    "ga",
+    "cf",
+    "gq",
+    "click",
+    "buzz",
+    "loan",
+    "work",
+    "icu"
+  ],
+  "known_protected_brands": [
+    {"brand": "google", "official_domains": ["google.com", "about.google"]},
+    {"brand": "microsoft", "official_domains": ["microsoft.com", "careers.microsoft.com"]},
+    {"brand": "amazon", "official_domains": ["amazon.com", "amazon.jobs"]},
+    {"brand": "meta", "official_domains": ["meta.com", "metacareers.com"]},
+    {"brand": "apple", "official_domains": ["apple.com", "jobs.apple.com"]},
+    {"brand": "infosys", "official_domains": ["infosys.com"]},
+    {"brand": "tcs", "official_domains": ["tcs.com"]},
+    {"brand": "wipro", "official_domains": ["wipro.com"]},
+    {"brand": "accenture", "official_domains": ["accenture.com"]},
+    {"brand": "deloitte", "official_domains": ["deloitte.com"]}
+  ]
+}
